@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "fallback_to_original": true,
+  "strip_query_and_fragment": true,
+  "rules": [
+    {
+      "name": "dcinside_mobile",
+      "hosts": ["m.dcinside.com"],
+      "strip_prefixes": ["www."],
+      "proxies": [
+        "m.fxdcinside.com"
+      ],
+      "output_template": "{scheme}://{target_host}{path}"
+    },
+    {
+      "name": "dcinside_gall",
+      "hosts": ["gall.dcinside.com"],
+      "strip_prefixes": ["www."],
+      "proxies": [
+        "gall.fxdcinside.com"
+      ],
+      "output_template": "{scheme}://{target_host}{path}"
+    },
+    {
+      "name": "x_status_normalize",
+      "hosts": ["x.com", "twitter.com", "mobile.x.com", "mobile.twitter.com"],
+      "strip_prefixes": ["www.", "mobile."],
+      "alias_hosts": {
+        "mobile.x.com": "x.com",
+        "mobile.twitter.com": "twitter.com"
+      },
+      "proxies": [
+        "vxtwitter.com"
+      ],
+      "path_regex": "^(/[^/]+/status/\\d+)(?:/.*)?$",
+      "path_replacement": "$1",
+      "output_template": "{scheme}://{target_host}{path}"
+    },
+    {
+      "name": "youtube_short_id",
+      "hosts": ["youtube.com", "m.youtube.com", "youtu.be"],
+      "strip_prefixes": ["www.", "mobile."],
+      "proxies": [
+        "koutube.com"
+      ],
+      "query_param_id": "v",
+      "path_id_prefixes": ["shorts", "live", "embed", "v"],
+      "short_host_as_id": true,
+      "output_template": "https://{target_host}/{id}"
+    }
+  ]
+}
