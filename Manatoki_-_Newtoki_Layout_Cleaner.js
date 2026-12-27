@@ -3,7 +3,7 @@
 // @namespace    https://tampermonkey.net/
 // @version      1.0.0
 // @description  레이아웃 정리 및 다크모드 색상 수정.
-// @match        *://newtoki1.org/*
+// @match        *://newtoki*.org/*
 // @match        *://*/*manhwa*
 // @updateURL    https://raw.githubusercontent.com/Bad-Factory/Private_Scripts/main/Manatoki_-_Newtoki_Layout_Cleaner.js
 // @downloadURL  https://raw.githubusercontent.com/Bad-Factory/Private_Scripts/main/Manatoki_-_Newtoki_Layout_Cleaner.js
