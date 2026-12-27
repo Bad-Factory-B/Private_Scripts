@@ -4,7 +4,10 @@
 // @version      1.0.0
 // @description  레이아웃 정리 및 다크모드 색상 수정.
 // @match        *://newtoki*.org/*
+// @match        *://*/*webtoon*
 // @match        *://*/*manhwa*
+// @match        *://*/*novel*
+// @match        *://*/*favorites*
 // @updateURL    https://raw.githubusercontent.com/Bad-Factory/Private_Scripts/main/Manatoki_-_Newtoki_Layout_Cleaner.js
 // @downloadURL  https://raw.githubusercontent.com/Bad-Factory/Private_Scripts/main/Manatoki_-_Newtoki_Layout_Cleaner.js
 // @grant        GM_addStyle
