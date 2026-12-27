@@ -5,8 +5,8 @@
 // @description  레이아웃 정리 및 다크모드 색상 수정.
 // @match        *://newtoki1.org/*
 // @match        *://*/*manhwa*
-// @updateURL    https://raw.githubusercontent.com/Bad-Factory/Private_Scripts/main/Manatoki_-_Newtoki_Layout_Cleaner-1.0.0.js
-// @downloadURL  https://raw.githubusercontent.com/Bad-Factory/Private_Scripts/main/Manatoki_-_Newtoki_Layout_Cleaner-1.0.0.user.js
+// @updateURL    https://raw.githubusercontent.com/Bad-Factory/Private_Scripts/main/Manatoki_-_Newtoki_Layout_Cleaner.js
+// @downloadURL  https://raw.githubusercontent.com/Bad-Factory/Private_Scripts/main/Manatoki_-_Newtoki_Layout_Cleaner.js
 // @grant        GM_addStyle
 // @run-at       document-start
 // ==/UserScript==
@@ -87,9 +87,11 @@
       z-index: auto !important;
     }
 
-    /* 뷰어 플로팅 네비게이션 제거 */
+    /* 뷰어 플로팅 네비게이션 및 헤더/네비게이션 바 제거 */
     .theme-viewer-floating-nav,
-    .theme-viewer-side-pinned.theme-viewer-controls-off .theme-viewer-floating-nav {
+    .theme-viewer-side-pinned.theme-viewer-controls-off .theme-viewer-floating-nav,
+    .theme-viewer-head,
+    .theme-viewer-nav {
       display: none !important;
       visibility: hidden !important;
       pointer-events: none !important;
@@ -621,10 +623,6 @@
       color: #e4e4e7 !important;
     }
 
-    html.theme-dark .theme-viewer-head,
-    body.theme-dark .theme-viewer-head,
-    html.theme-dark .theme-viewer-nav,
-    body.theme-dark .theme-viewer-nav,
     html.theme-dark .view-comment,
     body.theme-dark .view-comment,
     html.theme-dark .comment-media .media,
@@ -1371,7 +1369,7 @@
     positionControlSidebar(false);
 
     document
-      .querySelectorAll('.theme-viewer-floating-nav')
+      .querySelectorAll('.theme-viewer-floating-nav, .theme-viewer-head, .theme-viewer-nav')
       .forEach((el) => el.remove());
 
     document.querySelectorAll('.list-tsearch').forEach((box) => {
