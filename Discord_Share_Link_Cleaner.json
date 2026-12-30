@@ -4,24 +4,6 @@
   "strip_query_and_fragment": true,
   "rules": [
     {
-      "name": "dcinside_mobile",
-      "hosts": ["m.dcinside.com"],
-      "strip_prefixes": ["www."],
-      "proxies": [
-        "m.fxdcinside.com"
-      ],
-      "output_template": "{scheme}://{target_host}{path}"
-    },
-    {
-      "name": "dcinside_gall",
-      "hosts": ["gall.dcinside.com"],
-      "strip_prefixes": ["www."],
-      "proxies": [
-        "gall.fxdcinside.com"
-      ],
-      "output_template": "{scheme}://{target_host}{path}"
-    },
-    {
       "name": "x_status_normalize",
       "hosts": ["x.com", "twitter.com", "mobile.x.com", "mobile.twitter.com"],
       "strip_prefixes": ["www.", "mobile."],
