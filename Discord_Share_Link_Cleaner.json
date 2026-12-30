@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "fallback_to_original": true,
   "strip_query_and_fragment": true,
   "rules": [
